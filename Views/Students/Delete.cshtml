@@ -1,0 +1,75 @@
+@model WebApplication1.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-danger text-white text-center rounded-top-4">
+                    <h3 class="mb-0">⚠ Delete Student</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-warning text-center">
+                        <strong>Are you sure?</strong><br />
+                        This action cannot be undone.
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                            <tbody>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <td>@Model.FullName</td>
+                                </tr>
+                                <tr>
+                                    <th>Email</th>
+                                    <td>@Model.Email</td>
+                                </tr>
+                                <tr>
+                                    <th>Phone</th>
+                                    <td>@Model.Phone</td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>@Model.Status</td>
+                                </tr>
+                                <tr>
+                                    <th>Join Date</th>
+                                    <td>@Model.JoinDate.ToString("dd MMM yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <th>Created At</th>
+                                    <td>@Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="StudentId" />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-3">
+                                ⬅ Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-danger rounded-3 px-4">
+                                🗑 Confirm Delete
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

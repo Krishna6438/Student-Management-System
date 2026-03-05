@@ -10,6 +10,7 @@ namespace WebApplication1.Repositories
         Task UpdateAsync(Student student);
         Task DeleteAsync(int id);
         Task<List<Student>> SearchAsync(string? query);
+        Task<(List<Student>, int)> GetPagedAsync(int page, int pageSize);
 
 
     }

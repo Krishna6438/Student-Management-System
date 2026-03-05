@@ -14,10 +14,17 @@ namespace WebApplication1.Controllers
         }
 
         // GET: Students
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            var students = await _repo.GetAllAsync();
-            return View(students);
+            int pageSize = 8;
+
+            var result = await _repo.GetPagedAsync(page, pageSize);
+
+            ViewBag.TotalCount = result.Item2;
+            ViewBag.Page = page;
+            ViewBag.PageSize = pageSize;
+
+            return View(result.Item1);
         }
 
         // GET: Students/Details/5

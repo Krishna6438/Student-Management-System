@@ -72,6 +72,21 @@ namespace WebApplication1.Repositories
                 await _db.SaveChangesAsync();
             }
         }
+        
+        public async Task<(List<Student>, int)> GetPagedAsync(int page, int pageSize)
+        {
+            var query = _db.Students.AsQueryable();
+
+            var totalCount = await query.CountAsync();
+
+            var students = await query
+                .OrderByDescending(s => s.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return (students, totalCount);
+        }
 
     }
 }
